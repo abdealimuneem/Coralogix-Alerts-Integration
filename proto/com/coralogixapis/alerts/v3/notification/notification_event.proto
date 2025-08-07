@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package com.coralogixapis.alerts.v3;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "com/coralogixapis/alerts/v3/event/alert_event.proto";
+import "com/coralogixapis/alerts/v3/alert_def_priority.proto";
+import "com/coralogixapis/alerts/v3/notification/logs_immediate_notification.proto";
+import "com/coralogixapis/alerts/v3/notification/logs_threshold_notification.proto";
+import "com/coralogixapis/alerts/v3/notification/metric_threshold_notification.proto";
+import "com/coralogixapis/alerts/v3/notification/slo_burn_rate_threshold_notification.proto";
+import "com/coralogixapis/alerts/v3/notification/slo_error_budget_threshold_notification.proto";
+
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+
+message AlertNotificationEvent {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: {
+      title: "Alert notification event"
+      required: ["timestamp", "id", "status", "attachments", "groups", "grouping_key", "highest_priority"]
+    }
+  };
+  google.protobuf.Timestamp timestamp = 1;
+  // Alert event ID
+  google.protobuf.StringValue id = 2;
+  AlertStatus status = 3;
+  Attachments attachments = 4;
+  map<string, Group> groups = 5;
+  google.protobuf.StringValue grouping_key = 6;
+  Priority highest_priority = 7;
+
+}
+
+message Group {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: {
+      title: "Alert notification group"
+      description: "A group of related alerts with the same status"
+      required: ["status", "suppressed", "priority", "key_values", "details"]
+    }
+  };
+  AlertStatus status = 1;
+  google.protobuf.BoolValue suppressed = 2;
+  AlertDefPriority priority = 3;
+  map<string, string> key_values = 4;
+  oneof details {
+    LogsImmediateNotification logs_immediate = 100;
+    LogsThresholdNotification logs_threshold = 101;
+    MetricThresholdNotification metric_threshold = 102;
+    SloBurnRateThresholdNotification slo_burn_rate_threshold = 103;
+    SloErrorBudgetThresholdNotification slo_error_budget_threshold = 104;
+  }
+}
+
+message Attachments {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: {
+      title: "Alert notification attachments"
+      required: ["logExample"]
+    }
+  };
+  google.protobuf.StringValue logExample = 1;
+}

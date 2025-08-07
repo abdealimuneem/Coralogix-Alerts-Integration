@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package grpc.gateway.protoc_gen_openapiv2.options;
+
+import "google/protobuf/descriptor.proto";
+import "google/protobuf/struct.proto";
+
+// Minimal stub for OpenAPI annotations
+extend google.protobuf.ServiceOptions {
+  Tag openapiv2_tag = 1042;
+}
+
+extend google.protobuf.MethodOptions {
+  Operation openapiv2_operation = 1042;
+}
+
+extend google.protobuf.MessageOptions {
+  Schema openapiv2_schema = 1042;
+}
+
+extend google.protobuf.FieldOptions {
+  JSONSchema openapiv2_field = 1042;
+}
+
+message Tag {
+  string name = 1;
+  string description = 2;
+  ExternalDocumentation external_docs = 3;
+}
+
+message Operation {
+  repeated string tags = 1;
+  string summary = 2;
+  string description = 3;
+  ExternalDocumentation external_docs = 4;
+  string operation_id = 5;
+  repeated string consumes = 6;
+  repeated string produces = 7;
+  map<string, Response> responses = 9;
+  repeated string schemes = 10;
+  bool deprecated = 11;
+  repeated SecurityRequirement security = 12;
+  google.protobuf.Struct extensions = 13;
+}
+
+message Response {
+  string description = 1;
+  Schema schema = 2;
+  google.protobuf.Struct examples = 4;
+  google.protobuf.Struct extensions = 5;
+}
+
+message SecurityRequirement {
+  map<string, SecurityRequirement_SecurityRequirementValue> security_requirement = 1;
+}
+
+message SecurityRequirement_SecurityRequirementValue {
+  repeated string scope = 1;
+}
+
+message Schema {
+  JSONSchema json_schema = 1;
+  string discriminator = 2;
+  bool read_only = 3;
+  ExternalDocumentation external_docs = 5;
+  google.protobuf.Value example = 6;
+}
+
+message JSONSchema {
+  string ref = 3;
+  string title = 5;
+  string description = 6;
+  google.protobuf.Value default = 7;
+  bool read_only = 8;
+  google.protobuf.Value example = 9;
+  double multiple_of = 10;
+  double maximum = 11;
+  bool exclusive_maximum = 12;
+  double minimum = 13;
+  bool exclusive_minimum = 14;
+  uint64 max_length = 15;
+  uint64 min_length = 16;
+  string pattern = 17;
+  uint64 max_items = 20;
+  uint64 min_items = 21;
+  bool unique_items = 22;
+  uint64 max_properties = 24;
+  uint64 min_properties = 25;
+  repeated string required = 26;
+  repeated google.protobuf.Value array = 34;
+  repeated JSONSchema_JSONSchemaSimpleTypes type = 35;
+  string format = 36;
+  repeated google.protobuf.Value enum = 46;
+}
+
+enum JSONSchema_JSONSchemaSimpleTypes {
+  UNKNOWN = 0;
+  ARRAY = 1;
+  BOOLEAN = 2;
+  INTEGER = 3;
+  NULL = 4;
+  NUMBER = 5;
+  OBJECT = 6;
+  STRING = 7;
+}
+
+message ExternalDocumentation {
+  string description = 1;
+  string url = 2;
+}

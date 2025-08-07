@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package com.coralogixapis.common.v1;
+
+import "google/protobuf/descriptor.proto";
+
+// Minimal stub for audit log annotations
+extend google.protobuf.MethodOptions {
+  AuditLogDescription audit_log_description = 5000;
+}
+
+message AuditLogDescription {
+  string description = 1;
+}
